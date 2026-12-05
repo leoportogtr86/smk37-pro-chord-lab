@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMK-37 Pro Chord Lab</title><meta name="description" content="Aprenda e pratique acordes com duas mãos em um teclado virtual de 37 teclas."><link rel="stylesheet" href="app.css"></head><body>
+<div id="smk-chord-studio" class="w-full text-[#f4f4f6] rounded-2xl overflow-hidden" style="background:radial-gradient(ellipse at 80% 0%,#3d1820 0%,#14151b 50%,#101116 100%);font-family:system-ui,-apple-system,sans-serif">
+  <style>
+    #smk-chord-studio{padding:clamp(12px,3vw,26px);box-sizing:border-box}
+    #smk-chord-studio *{box-sizing:border-box}
+    #smk-chord-studio button,#smk-chord-studio select,#smk-chord-studio input{font:inherit}
+    #smk-chord-studio button{cursor:pointer}
+    #smk-chord-studio .eyebrow{font-size:10px;letter-spacing:2px;color:#fc9b9f;font-weight:750;text-transform:uppercase}
+    #smk-chord-studio .hero-name{font-size:clamp(24px,4vw,35px);font-weight:850;letter-spacing:-1.3px;line-height:1.12;margin:7px 0}
+    #smk-chord-studio .muted{font-size:12px;color:#a4a6b0}
+    #smk-chord-studio .setup{background:#202128;border:1px solid #383943;border-radius:15px;padding:16px;margin:19px 0 12px}
+    #smk-chord-studio .fields{display:grid;grid-template-columns:1fr 1.3fr 1.2fr 1.2fr;gap:11px}
+    #smk-chord-studio .field label{font-size:10px;letter-spacing:.5px;color:#b5b5bf;font-weight:700;display:block;margin-bottom:7px}
+    #smk-chord-studio select,#smk-chord-studio input{width:100%;min-width:0;outline:none;border:1px solid #4b4c56;border-radius:8px;background:#303139;color:white;padding:11px 10px;font-size:14px;appearance:auto}
+    #smk-chord-studio select:focus,#smk-chord-studio input:focus{border-color:#f97a7f}
+    #smk-chord-studio .quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;align-items:center}
+    #smk-chord-studio .quick button{background:#303139;color:#e3e3e9;border:1px solid #44454e;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:700}
+    #smk-chord-studio .quick button:hover{border-color:#ef7c85;background:#443038}
+    #smk-chord-studio .entry{display:flex;align-items:center;gap:9px;margin-top:12px}
+    #smk-chord-studio .entry button,#smk-chord-studio .play-btn{background:#e84b5e;color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:800;font-size:12px;white-space:nowrap}
+    #smk-chord-studio .entry button:hover,#smk-chord-studio .play-btn:hover{background:#fa6372}
+    #smk-chord-studio .status{font-size:11px;color:#9fa0aa;margin-top:9px;min-height:16px}
+    #smk-chord-studio .displaybar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:19px 0 12px;flex-wrap:wrap}
+    #smk-chord-studio .bigchord{font-size:clamp(31px,5vw,46px);font-weight:850;letter-spacing:-1px;line-height:1.05}
+    #smk-chord-studio .playarea{display:flex;align-items:center;gap:7px}
+    #smk-chord-studio .oct-btn{border:1px solid #494a52;color:#f2f2f6;background:#282930;border-radius:7px;padding:9px 12px;font-size:13px}
+    #smk-chord-studio .range-name{font-size:11px;color:#a6a6af;text-align:center;min-width:87px}
+    #smk-chord-studio .legend{display:flex;flex-wrap:wrap;gap:15px;margin:0 0 13px;font-size:12px;color:#dedee4}
+    #smk-chord-studio .legend span{display:flex;align-items:center;gap:7px}
+    #smk-chord-studio .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+    #smk-chord-studio .instrument-scroll{width:100%;overflow-x:auto;border-radius:13px;scrollbar-width:thin;scrollbar-color:#5f616b transparent;background:#17181d;padding:8px 8px 15px}
+    #smk-chord-studio .instrument{width:1030px;margin:auto;background:linear-gradient(175deg,#f04756 0%,#dd283b 19%,#c7192f 70%,#961426 100%);border-radius:12px 12px 19px 19px;border:1px solid #f65d67;padding:13px 15px 18px;box-shadow:inset 0 2px 3px #ff83904d,inset 0 -7px 12px #64000b40,0 13px 25px #0008;position:relative}
+    #smk-chord-studio .hardware{height:159px;display:grid;grid-template-columns:77px 120px minmax(0,1fr) 163px;gap:13px;padding-bottom:10px}
+    #smk-chord-studio .wheel-group{display:flex;flex-direction:column;justify-content:space-between;padding:7px 0}
+    #smk-chord-studio .wheels{display:flex;gap:10px;justify-content:center}
+    #smk-chord-studio .wheel-unit{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff8;font-size:8px;font-weight:800}
+    #smk-chord-studio .wheel{width:24px;height:61px;border:4px solid #25262b;border-radius:6px;background:repeating-linear-gradient(0deg,#16171a,#16171a 5px,#34343a 6px,#1c1d21 10px);box-shadow:inset 2px 0 3px #ffffff18,2px 3px 4px #0006}
+    #smk-chord-studio .logo{font-size:15px;letter-spacing:-1.2px;font-weight:900;color:white}
+    #smk-chord-studio .screen-box{padding-top:3px}
+    #smk-chord-studio .screen{background:#101f25;color:#a5f9f2;border:5px solid #26272a;border-radius:7px;box-shadow:inset 0 0 15px #0b4b5550,0 2px 3px #0005;height:75px;padding:7px 8px;font-family:ui-monospace,monospace}
+    #smk-chord-studio .lcd-top{font-size:8px;color:#65acae;letter-spacing:.6px}
+    #smk-chord-studio .lcd-main{font-size:21px;font-weight:850;line-height:1.3}
+    #smk-chord-studio .lcd-sub{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #smk-chord-studio .hardware-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-top:7px}
+    #smk-chord-studio .hardware-buttons span{height:19px;background:linear-gradient(#35363a,#17181b);color:#bababa;border-radius:3px;display:grid;place-items:center;font-size:7px;box-shadow:1px 2px 2px #0005}
+    #smk-chord-studio .controls-mid{padding-top:2px}
+    #smk-chord-studio .knob-row{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-bottom:10px}
+    #smk-chord-studio .knob-area{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8px;color:#fff9}
+    #smk-chord-studio .knob{width:25px;height:25px;background:conic-gradient(from 240deg,#101014,#55545b,#16171b,#09090d,#35353c,#111114);border-radius:50%;border:3px solid #26262b;box-shadow:1px 3px 3px #0006;position:relative}
+    #smk-chord-studio .knob:before{content:"";height:8px;width:2px;background:#c4bdc1;position:absolute;top:0;left:9px;border-radius:2px}
+    #smk-chord-studio .pad-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+    #smk-chord-studio .pad{height:34px;background:linear-gradient(140deg,#292b32,#15171b);border:3px solid #3a3137;border-radius:3px;box-shadow:inset 0 0 4px #0009,1px 2px 2px #0003}
+    #smk-chord-studio .pad:nth-child(1),#smk-chord-studio .pad:nth-child(9){border-color:#ca8c91}
+    #smk-chord-studio .fader-section{padding-top:6px;display:flex;gap:10px;justify-content:space-around}
+    #smk-chord-studio .fader-unit{text-align:center;font-size:8px;color:#ffced2}
+    #smk-chord-studio .fader-track{width:9px;height:85px;margin:7px auto;background:#581321;border-radius:4px;border:1px solid #85202c;position:relative;box-shadow:inset 1px 1px 3px #0008}
+    #smk-chord-studio .fader-handle{width:21px;height:12px;background:linear-gradient(#333,#101115);border-radius:2px;position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);border-top:2px solid #aaa7}
+    #smk-chord-studio .fader-unit:nth-child(2) .fader-handle{top:27%}
+    #smk-chord-studio .fader-unit:nth-child(3) .fader-handle{top:61%}
+    #smk-chord-studio .fader-unit:nth-child(4) .fader-handle{top:36%}
+    #smk-chord-studio .piano{position:relative;height:172px;background:#101114;border:4px solid #2c2024;border-radius:2px 2px 6px 6px;overflow:hidden;box-shadow:0 3px 4px #580d15}
+    #smk-chord-studio .pkey{position:absolute;top:0;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+    #smk-chord-studio .whitekey{height:100%;background:linear-gradient(90deg,#ceced0 0%,#fff 13%,#fff 85%,#d9d9db 100%);border:1px solid #aeb0b5;border-bottom:5px solid #b1b2b6;border-radius:0 0 4px 4px;z-index:1;color:#555}
+    #smk-chord-studio .blackkey{height:62%;background:linear-gradient(90deg,#0d1015,#34343a 22%,#18191f 65%,#07090e);border:1px solid #050507;border-bottom:7px solid #090a0d;border-radius:0 0 5px 5px;z-index:2;color:#eee;box-shadow:2px 3px 5px #0009}
+    #smk-chord-studio .pkey.left-hand.whitekey{background:linear-gradient(90deg,#2563ae,#51bafd 28%,#a6eaff 80%,#429dd7);border-bottom-color:#1466ad;color:#072b52}
+    #smk-chord-studio .pkey.right-hand.whitekey{background:linear-gradient(90deg,#be7921,#f2c55e 28%,#fff2b5 80%,#ecaa39);border-bottom-color:#b5771f;color:#50300c}
+    #smk-chord-studio .pkey.left-hand.blackkey{background:linear-gradient(90deg,#07519c,#359cea 52%,#12528a);border-bottom-color:#06335d;color:white}
+    #smk-chord-studio .pkey.right-hand.blackkey{background:linear-gradient(90deg,#a45e06,#ebb447 52%,#935309);border-bottom-color:#6e3c04;color:#fff}
+    #smk-chord-studio .pkey.pressed{filter:brightness(.8)}
+    #smk-chord-studio .base-note{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:10px;font-weight:750}
+    #smk-chord-studio .active-note{position:absolute;top:39%;left:0;right:0;text-align:center;font-size:12px;font-weight:950;line-height:1.1}
+    #smk-chord-studio .blackkey .active-note{top:auto;bottom:9px;font-size:10px}
+    #smk-chord-studio .finger{position:absolute;top:9px;left:50%;transform:translateX(-50%);background:#101821;color:white;border-radius:50%;height:22px;width:22px;display:grid;place-items:center;font-size:11px;font-weight:800;border:1px solid #ffffff45}
+    #smk-chord-studio .blackkey .finger{top:6px;width:17px;height:17px;font-size:9px}
+    #smk-chord-studio .base-note.small{font-size:9px;color:#333}
+    #smk-chord-studio .instrument-caption{display:flex;justify-content:space-between;color:#ffe1e5a8;font-size:9px;letter-spacing:1px;margin:9px 2px 0;font-weight:800}
+    #smk-chord-studio .hands{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}
+    #smk-chord-studio .hand{border:1px solid #41434a;border-radius:12px;background:#22232a;padding:15px;min-width:0}
+    #smk-chord-studio .hand.left{border-top:3px solid #49b8f9}
+    #smk-chord-studio .hand.right{border-top:3px solid #f7c35d}
+    #smk-chord-studio .hand-label{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800}
+    #smk-chord-studio .hand-note-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+    #smk-chord-studio .hand-note{min-width:55px;background:#30323c;border:1px solid #424650;padding:10px 9px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1}
+    #smk-chord-studio .hand-note strong{font-size:16px;white-space:nowrap}
+    #smk-chord-studio .hand-note small{font-size:10px;color:#bec0c9}
+    #smk-chord-studio .hand-note .digit{border:1px solid #ffffff28;background:#ffffff10;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800}
+    #smk-chord-studio .left .hand-note strong{color:#77cbff}
+    #smk-chord-studio .right .hand-note strong{color:#ffd47c}
+    #smk-chord-studio .hand-detail{font-size:11px;color:#aaadb7;margin-top:10px;line-height:1.5}
+    #smk-chord-studio .lesson{padding:14px 15px;background:#191b22;border:1px solid #30313c;border-radius:11px;margin-top:13px;font-size:12px;line-height:1.65;color:#c4c5cc}
+    #smk-chord-studio .lesson strong{color:#f1f1f5}
+    #smk-chord-studio .keyboard-hint{display:none;color:#9295a1;font-size:11px;margin-top:8px}
+    @media(max-width:620px){
+      #smk-chord-studio .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #smk-chord-studio .hands{grid-template-columns:1fr}
+      #smk-chord-studio .keyboard-hint{display:block}
+      #smk-chord-studio .entry{align-items:stretch}
+      #smk-chord-studio .displaybar{align-items:flex-start}
+      #smk-chord-studio .hand-note{flex:0 1 auto;min-width:61px}
+    }
+    @media(min-width:1060px){#smk-chord-studio .instrument-scroll{padding:10px 12px 23px}}
+  </style>
+  <div class="flex items-center justify-between gap-3">
+    <span class="eyebrow">M-VAVE · Estúdio de acordes</span>
+    <span class="text-[10px] text-[#bbbbc2] border border-[#50505a] rounded-full px-2.5 py-1">37 teclas</span>
+  </div>
+  <div class="hero-name">Aprenda acordes com<br/>as duas mãos.</div>
+  <div class="muted">Escolha a cifra e acompanhe as teclas iluminadas no simulador.</div>
+  <div class="setup">
+    <div class="fields">
+      <div class="field"><label for="smk-root">NOTA FUNDAMENTAL</label><select id="smk-root"></select></div>
+      <div class="field"><label for="smk-quality">TIPO DE ACORDE</label><select id="smk-quality"></select></div>
+      <div class="field"><label for="smk-inversion">INVERSÃO · DIREITA</label><select id="smk-inversion"></select></div>
+      <div class="field"><label for="smk-bass">BAIXO · ESQUERDA</label><select id="smk-bass"></select></div>
+    </div>
+    <div class="flex items-center justify-between gap-3 mt-4">
+      <span class="text-[11px] text-[#bebec7] font-bold">Praticar rapidamente</span>
+      <select id="smk-leftstyle" style="width:auto;max-width:57%;font-size:11px;padding:7px 9px" aria-label="Notas da mão esquerda">
+        <option value="fifth">Esquerda: baixo + quinta</option>
+        <option value="single">Esquerda: só baixo</option>
+      </select>
+    </div>
+    <div class="quick" id="smk-presets"></div>
+    <div class="entry">
+      <input id="smk-direct" aria-label="Digite uma cifra" value="C" placeholder="Digite: Cmaj7, F#m, G/B…" autocomplete="off" spellcheck="false"/>
+      <button id="smk-apply">Aplicar cifra ↗</button>
+    </div>
+    <div class="status" id="smk-status">Experimente C, Am, G7, Dm7, F#dim ou G/B.</div>
+  </div>
+  <div class="displaybar">
+    <div>
+      <div class="eyebrow" style="letter-spacing:1.1px;margin-bottom:5px">Acorde selecionado</div>
+      <div class="bigchord" id="smk-chord-title">C</div>
+      <div class="muted mt-1" id="smk-tone-names">Dó · Mi · Sol</div>
+    </div>
+    <div class="flex flex-col items-end gap-2">
+      <button class="play-btn" id="smk-play">▶ Ouvir acorde</button>
+      <div class="playarea">
+        <button class="oct-btn" id="smk-down" aria-label="Descer uma oitava">−</button>
+        <div class="range-name" id="smk-octave-label">Dó3 – Dó6</div>
+        <button class="oct-btn" id="smk-up" aria-label="Subir uma oitava">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="legend"><span><i class="dot" style="background:#52bdfa"></i>Mão esquerda</span><span><i class="dot" style="background:#f6c35f"></i>Mão direita</span><span><i class="dot" style="background:#eeeeef"></i>Demais teclas</span></div>
+  <div class="instrument-scroll" id="smk-scroller">
+    <div class="instrument">
+      <div class="hardware">
+        <div class="wheel-group">
+          <div class="wheels">
+            <div class="wheel-unit"><span>PITCH</span><div class="wheel"></div></div>
+            <div class="wheel-unit"><span>MOD</span><div class="wheel"></div></div>
+          </div>
+          <div class="logo">M-VAVE</div>
+        </div>
+        <div class="screen-box">
+          <div class="screen">
+            <div class="lcd-top">CHORD TRAINER</div>
+            <div class="lcd-main" id="smk-lcd-chord">C</div>
+            <div class="lcd-sub" id="smk-lcd-mode">MAJOR / 2 HANDS</div>
+          </div>
+          <div class="hardware-buttons"><span>KNOB BANK</span><span>FADER BANK</span><span>◀</span><span>▶</span></div>
+        </div>
+        <div class="controls-mid">
+          <div class="knob-row" id="smk-knobs"></div>
+          <div class="pad-row" id="smk-pads"></div>
+        </div>
+        <div class="fader-section" id="smk-faders"></div>
+      </div>
+      <div class="piano" id="smk-keys" aria-label="Teclado interativo com 37 teclas"></div>
+      <div class="instrument-caption"><span>SMK-37 PRO</span><span>37 KEY MIDI CONTROLLER</span><span>RED EDITION</span></div>
+    </div>
+  </div>
+  <div class="keyboard-hint">↔ Deslize horizontalmente para visualizar as 37 teclas. Na horizontal, o teclado fica mais fácil de acompanhar.</div>
+  <div class="hands">
+    <div class="hand left">
+      <div class="hand-label" style="color:#70c9ff">01 / MÃO ESQUERDA</div>
+      <div class="text-[12px] text-[#e4e5ea] mt-1 font-semibold">Base e sustentação harmônica</div>
+      <div class="hand-note-list" id="smk-leftnotes"></div>
+      <div class="hand-detail" id="smk-leftinfo">Toque as notas azuis ao mesmo tempo.</div>
+    </div>
+    <div class="hand right">
+      <div class="hand-label" style="color:#ffce70">02 / MÃO DIREITA</div>
+      <div class="text-[12px] text-[#e4e5ea] mt-1 font-semibold">Formação do acorde</div>
+      <div class="hand-note-list" id="smk-rightnotes"></div>
+      <div class="hand-detail" id="smk-rightinfo">Toque as notas douradas ao mesmo tempo.</div>
+    </div>
+  </div>
+  <div class="lesson" id="smk-lesson"><strong>Como tocar:</strong> pressione as notas azuis na mão esquerda e as douradas na direita. Os números representam os dedos sugeridos, de 1 (polegar) a 5 (mínimo).</div>
+  <div class="text-[10px] text-[#868994] leading-relaxed mt-3">Simulação visual inspirada no painel do SMK-37 Pro. A iluminação é virtual, não altera os LEDs do equipamento físico. A numeração de oitavas é uma referência ajustável; no controlador real, ela depende da configuração MIDI. Os desenhos de knobs, pads e faders são ilustrativos.</div>
+</div>
+<script src="music.js"></script><script src="audio.js"></script><script src="app.js"></script></body></html>
