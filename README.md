@@ -1,5 +1,7 @@
 # SMK-37 Pro Chord Lab
 
+**Site no GitHub Pages:** [Abrir SMK-37 Pro Chord Lab](https://leoportogtr86.github.io/smk37-pro-chord-lab/)
+
 Estúdio interativo de acordes com duas mãos, progressões e desafios para teclado de 37 teclas.
 
 [Visitar o site publicado](https://smk37-pro-chord-lab.leoporto.chatgpt.site)
